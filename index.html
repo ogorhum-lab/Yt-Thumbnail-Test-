@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ff0000">
+<link rel="icon" href="icon.svg">
+<title>ThumbTest</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:Roboto,Arial,"Noto Sans Bengali",sans-serif}
+body{background:#fff;max-width:480px;margin:auto;min-height:100vh;padding:56px 0 64px;color:#0f0f0f}
+header{position:fixed;top:0;width:100%;max-width:480px;height:52px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;z-index:5}
+.logo{display:flex;align-items:center;gap:4px;font-weight:700;font-size:20px;letter-spacing:-1px}
+.logo i{background:#f00;color:#fff;border-radius:6px;padding:2px 8px;font-style:normal;font-size:14px}
+nav{position:fixed;bottom:0;width:100%;max-width:480px;height:56px;background:#fff;border-top:1px solid #eee;display:flex;z-index:5}
+nav button{flex:1;border:0;background:none;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#555}
+nav button b{font-size:20px}nav .on{color:#000;font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 12px}.chips span{background:#f2f2f2;border-radius:8px;padding:6px 12px;font-size:14px;white-space:nowrap}.chips .a{background:#0f0f0f;color:#fff}
+.card{margin-bottom:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.th{position:relative;aspect-ratio:16/9;background:#ddd;overflow:hidden;cursor:pointer}
+.th img{width:100%;height:100%;object-fit:cover}
+.th .n{position:absolute;left:4px;top:4px;background:#000a;color:#fff;border-radius:4px;font-size:11px;padding:1px 6px}
+.th .pct{position:absolute;right:4px;bottom:4px;background:#000c;color:#fff;border-radius:4px;font-size:12px;padding:1px 6px}
+.th.mine{outline:3px solid #f00;outline-offset:-3px}.th.win{outline:3px solid #2ba640;outline-offset:-3px}
+.meta{display:flex;gap:10px;padding:10px 12px}
+.av{width:36px;height:36px;border-radius:50%;background:#065fd4;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.meta h3{font-size:15px;font-weight:500;line-height:1.3}.meta p{font-size:12px;color:#606060;margin-top:3px}
+.pad{padding:12px}
+input[type=text]{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:15px;margin:6px 0 12px}
+.btn{background:#0f0f0f;color:#fff;border:0;border-radius:20px;padding:10px 18px;font-size:14px;cursor:pointer}
+.btn.red{background:#f00}.btn.gray{background:#f2f2f2;color:#000}.btn.w{width:100%;margin-top:8px}
+.slot{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.slot img{width:96px;aspect-ratio:16/9;object-fit:cover;background:#eee;border-radius:6px}
+.login{text-align:center;padding:60px 24px}.login h1{margin:14px 0 6px}.login p{color:#606060;font-size:14px;margin-bottom:22px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #ccc;background:#fff;border-radius:22px;padding:11px;width:100%;font-size:15px;margin-top:10px;cursor:pointer}
+.tag{display:inline-block;background:#e8f0fe;color:#065fd4;border-radius:10px;font-size:11px;padding:2px 8px;margin-left:6px}
+.rank{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}.rank img{width:72px;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+.bar{flex:1;background:#eee;height:10px;border-radius:5px;overflow:hidden}.bar div{height:100%;background:#f00}
+.bot{font-size:12px;color:#444;background:#f7f7f7;border-radius:8px;padding:6px 8px;margin:4px 0}
+.crown{color:#2ba640;font-weight:700}
+
+@keyframes grow{from{width:0}}
+@keyframes rise{from{height:0}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(.92)}100%{transform:scale(1)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+@keyframes spin{from{transform:rotate(-90deg) scale(.6);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
+.bar div{animation:grow 1s ease-out}
+.fill{position:absolute;left:0;bottom:0;width:100%;background:#f009;animation:rise .9s ease-out;pointer-events:none}
+.th.mine .fill{background:#065fd4aa}
+.th.pop{animation:pop .4s}
+.cf{position:fixed;top:-20px;width:9px;height:14px;z-index:20;animation:fall linear forwards;pointer-events:none}
+.donutwrap{display:flex;align-items:center;gap:14px;margin:10px 0}
+.donut{width:110px;height:110px;border-radius:50%;flex:none;position:relative;animation:spin 1s ease-out}
+.donut:after{content:attr(data-c);position:absolute;inset:22px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;text-align:center;line-height:1.2;white-space:pre}
+.leg div{font-size:12px;display:flex;align-items:center;gap:6px;margin:3px 0}.leg i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#eee;margin:4px 0 2px}.stack div{animation:grow 1s ease-out}
+</style></head><body>
+<header><div class="logo"><i>▶</i>ThumbTest</div><div id="hr"></div></header>
+<div id="app"></div>
+<nav id="nav"></nav>
+<script>
+const GOOGLE_CLIENT_ID=""; // এখানে আসল Google OAuth Client ID বসালে real Gmail login চালু হবে
+const $=s=>document.querySelector(s);
+const load=(k,d)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let user=load('user',null), tests=load('tests',[]), votes=load('votes',{}), tab='home', lastVote=null, draft={files:[],title:''};
+
+const BOTS=[
+ {n:'ব্রাইটবট',e:'💡',w:[1,0,0,0],d:'উজ্জ্বলতা পছন্দ করে'},
+ {n:'কনট্রাস্টবট',e:'🌗',w:[0,1,0,0],d:'কনট্রাস্ট দেখে'},
+ {n:'কালারবট',e:'🎨',w:[0,0,1,0],d:'রঙের বৈচিত্র্য দেখে'},
+ {n:'মিনিমালবট',e:'⚪',w:[0,.3,-.4,.5],d:'সিম্পল ডিজাইন'},
+ {n:'ক্লিকবেইটবট',e:'🔥',w:[.3,.5,.7,0],d:'চোখে পড়ার ক্ষমতা'},
+ {n:'টাইটেলম্যাচবট',e:'🔤',w:[.2,.2,.2,.8],d:'টাইটেলের সাথে মিল'},
+ {n:'মোবাইলবট',e:'📱',w:[.3,.8,.3,.2],d:'ছোট স্ক্রিনে স্পষ্টতা'},
+ {n:'ডার্কমোডবট',e:'🌙',w:[-.5,.6,.4,0],d:'ডার্ক থিম পছন্দ'},
+ {n:'ট্রেন্ডবট',e:'📈',w:[.4,.4,.6,.2],d:'ট্রেন্ডি লুক'},
+ {n:'অডিয়েন্সবট',e:'👥',w:[.4,.4,.4,.4],d:'সব দিক বিবেচনা'}];
+
+function feats(src){return new Promise(r=>{const i=new Image();i.onload=()=>{
+ const c=document.createElement('canvas');c.width=64;c.height=36;const x=c.getContext('2d');x.drawImage(i,0,0,64,36);
+ const d=x.getImageData(0,0,64,36).data;let L=[],sat=0,n=d.length/4;
+ for(let k=0;k<d.length;k+=4){const a=d[k],b=d[k+1],e=d[k+2];L.push(.299*a+.587*b+.114*e);sat+=Math.max(a,b,e)-Math.min(a,b,e)}
+ const m=L.reduce((p,q)=>p+q,0)/n,sd=Math.sqrt(L.reduce((p,q)=>p+(q-m)**2,0)/n);
+ r([m/255,Math.min(sd/80,1),sat/n/255*2,0])};i.src=src})}
+function small(file){return new Promise(r=>{const f=new FileReader();f.onload=()=>{const i=new Image();i.onload=()=>{
+ const c=document.createElement('canvas');const w=360;c.width=w;c.height=w*9/16;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.6))};i.src=f.result};f.readAsDataURL(file)})}
+function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)}
+async function runBots(t){
+ const F=await Promise.all(t.thumbs.map(feats));
+ return BOTS.map((b,bi)=>{let best=0,bs=-9;F.forEach((f,i)=>{
+  const tm=1-Math.abs(f[0]-.55);const ff=[f[0],f[1],f[2],(tm+f[1])/2];
+  const noise=(hash(t.id+bi+i)%100)/400;
+  const s=ff.reduce((p,q,k)=>p+q*b.w[k],0)+noise;if(s>bs){bs=s;best=i}});return best})}
+
+function login(role){user={email:'viewer'+Math.floor(Math.random()*999)+'@gmail.com',role:'viewer',name:'ব্যবহারকারী'};
+ const e=prompt('আপনার Gmail দিন (ডেমো লগইন):','yourname@gmail.com');if(!e||!/@gmail\.com$/i.test(e))return alert('শুধু Gmail গ্রহণযোগ্য');
+ user={email:e.toLowerCase(),name:e.split('@')[0],role:'viewer'};save('user',user);tab='home';render()}
+function logout(){localStorage.removeItem('user');user=null;render()}
+function becomeCreator(){user.role='creator';save('user',user);tab='create';render()}
+
+function render(){
+ $('#hr').innerHTML=user?`<div class="av" style="width:30px;height:30px;font-size:13px" onclick="tab='me';render()">${user.name[0].toUpperCase()}</div>`:'';
+ if(!user){$('#nav').style.display='none';$('#app').innerHTML=`<div class="login"><div class="logo" style="justify-content:center;font-size:30px"><i style="font-size:22px">▶</i>ThumbTest</div>
+ <h1>সাইন ইন করুন</h1><p>থাম্বনেল ভোট দিন, অথবা ক্রিয়েটার হয়ে নিজের থাম্বনেল টেস্ট করুন</p>
+ <button class="gbtn" onclick="login()"><b style="color:#4285f4">G</b> Gmail দিয়ে চালিয়ে যান (Viewer)</button></div>`;return}
+ $('#nav').style.display='flex';
+ const items=[['home','🏠','হোম'],['create','➕','টেস্ট'],['me','👤','আপনি']];
+ $('#nav').innerHTML=items.map(([k,i,l])=>`<button class="${tab==k?'on':''}" onclick="tab='${k}';render()"><b>${i}</b>${l}</button>`).join('');
+ ({home:home,create:create,me:me})[tab]()}
+
+function card(t,showRes){
+ const v=votes[t.id+user.email],res=showRes||v!==undefined,tot=t.votes.reduce((a,b)=>a+b,0);
+ return `<div class="card"><div class="grid">${t.thumbs.map((s,i)=>`<div class="th ${v===i?'mine':''} ${lastVote==t.id+i?'pop':''}" onclick="vote('${t.id}',${i})"><img src="${s}"><span class="n">${i+1}</span>${res?`<div class="fill" style="height:${tot?Math.round(t.votes[i]/tot*100):0}%"></div><span class="pct">${tot?Math.round(t.votes[i]/tot*100):0}%</span>`:''}</div>`).join('')}
+ <div class="th" style="display:flex;align-items:center;justify-content:center;font-size:12px;color:#666;text-align:center;padding:6px">${v===undefined?'যেটা ক্লিক করবেন সেটাই আপনার ভোট':'আপনার ভোট: #'+(v+1)}</div></div>
+ <div class="meta"><div class="av">${t.owner[0].toUpperCase()}</div><div><h3>${esc(t.title)}</h3><p>${esc(t.owner)} · ${tot} ভোট</p></div></div></div>`}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function confetti(){const c=['#f00','#065fd4','#2ba640','#ffb300','#a142f4'];
+ for(let i=0;i<50;i++){const s=document.createElement('span');s.className='cf';s.style.left=Math.random()*100+'vw';
+ s.style.background=c[i%5];s.style.animationDuration=(1.8+Math.random()*1.8)+'s';s.style.animationDelay=Math.random()*.6+'s';
+ document.body.appendChild(s);setTimeout(()=>s.remove(),4500)}}
+function home(){
+ $('#app').innerHTML=`<div class="chips"><span class="a">সব</span><span>নতুন</span><span>ট্রেন্ডিং</span><span>ভোট বাকি</span></div>`+
+ (tests.length?tests.slice().reverse().map(t=>card(t)).join(''):`<div class="pad" style="text-align:center;color:#666;margin-top:40px">এখনো কোনো টেস্ট নেই।<br>নিচে "টেস্ট" ট্যাব থেকে ক্রিয়েটার হয়ে প্রথম টেস্ট তৈরি করুন।</div>`)}
+function vote(id,i){const t=tests.find(x=>x.id==id);if(votes[id+user.email]!==undefined)return;
+ if(t.ownerEmail==user.email)return alert('নিজের থাম্বনেলে ভোট দেওয়া যাবে না');
+ votes[id+user.email]=i;lastVote=id+i;if(navigator.vibrate)navigator.vibrate(30);t.votes[i]++;save('votes',votes);save('tests',tests);render()}
+
+function create(){
+ if(user.role!='creator'){$('#app').innerHTML=`<div class="pad" style="text-align:center;margin-top:50px"><h2>আপনি কি ক্রিয়েটার?</h2><p style="color:#666;margin:10px 0 20px">ক্রিয়েটার হলে ৫টি থাম্বনেল আপলোড করে ভিউয়ার্স ও ১০টি AI বটের মতামত পাবেন।</p><button class="btn red" onclick="becomeCreator()">আমি একজন ক্রিয়েটার</button></div>`;return}
+ let s='';for(let i=0;i<5;i++)s+=`<div class="slot"><img id="p${i}" src="${draft.files[i]||''}"><label class="btn gray">থাম্বনেল ${i+1}<input type="file" accept="image/*" hidden onchange="pick(${i},this)"></label></div>`;
+ $('#app').innerHTML=`<div class="pad"><h2>নতুন থাম্বনেল টেস্ট</h2><label style="font-size:13px;color:#666;display:block;margin-top:12px">ভিডিওর টাইটেল</label>
+ <input type="text" id="ttl" value="${esc(draft.title)}" oninput="draft.title=this.value" placeholder="ভিডিওর টাইটেল লিখুন">${s}
+ <button class="btn red w" onclick="publish()">আপলোড ও টেস্ট শুরু করুন</button></div>`}
+async function pick(i,el){if(!el.files[0])return;draft.files[i]=await small(el.files[0]);$('#p'+i).src=draft.files[i]}
+async function publish(){const th=draft.files.filter(Boolean);
+ if(!draft.title.trim())return alert('টাইটেল দিন');if(th.length<2||draft.files.length<5||draft.files.includes(undefined)||th.length<5)return alert('৫টি থাম্বনেলই আপলোড করুন');
+ const t={id:Date.now()+'',title:draft.title.trim(),thumbs:th,owner:user.name,ownerEmail:user.email,votes:[0,0,0,0,0]};
+ t.bots=await runBots(t);tests.push(t);
+ try{save('tests',tests)}catch(e){tests.pop();return alert('স্টোরেজ ভরে গেছে')}
+ draft={files:[],title:''};tab='me';render()}
+
+function me(){
+ const mine=tests.filter(t=>t.ownerEmail==user.email);
+ let h=`<div class="pad"><div class="meta" style="padding:0"><div class="av" style="width:56px;height:56px;font-size:22px">${user.name[0].toUpperCase()}</div><div><h3>${esc(user.name)}<span class="tag">${user.role=='creator'?'Creator':'Viewer'}</span></h3><p>${esc(user.email)}</p></div></div>
+ <button class="btn gray" style="margin:12px 0" onclick="logout()">সাইন আউট</button>`;
+ if(user.role=='creator'){h+=`<h3 style="margin:10px 0">আপনার টেস্ট ও র‍্যাঙ্কিং</h3>`+(mine.length?mine.slice().reverse().map(results).join(''):'<p style="color:#666">এখনো কোনো টেস্ট নেই।</p>')}
+ else h+=`<button class="btn red w" onclick="tab='create';render()">আমি একজন ক্রিয়েটার</button>`;
+ $('#app').innerHTML=h+'</div>';if(user.role=='creator'&&mine.length&&!window._cf){window._cf=1;confetti()}}
+function results(t){
+ const bv=[0,0,0,0,0];t.bots.forEach(b=>bv[b]++);
+ const score=t.thumbs.map((_,i)=>t.votes[i]+bv[i]);const tot=score.reduce((a,b)=>a+b,0)||1;
+ const order=score.map((s,i)=>i).sort((a,b)=>score[b]-score[a]);
+const COL=['#f00','#065fd4','#2ba640','#ffb300','#a142f4'];let acc=0;
+ const grad=score.map((s,i)=>{const a=acc/tot*100;acc+=s;return COL[i]+' '+a+'% '+(acc/tot*100)+'%'}).join(',');
+ const vt=t.votes.reduce((a,b)=>a+b,0);
+ const chart=`<div class="donutwrap"><div class="donut" style="background:conic-gradient(${grad})" data-c="মোট\n${score.reduce((a,b)=>a+b,0)}"></div>
+ <div class="leg">${order.map(i=>`<div><i style="background:${COL[i]}"></i>থাম্বনেল ${i+1}: ${score[i]} (${Math.round(score[i]/tot*100)}%)</div>`).join('')}</div></div>
+ <b style="font-size:13px">ভিউয়ার্স বনাম বট</b>
+ ${t.thumbs.map((_,i)=>`<div style="font-size:12px;margin-top:6px">থাম্বনেল ${i+1} <span style="color:#666">· ভিউয়ার্স ${t.votes[i]} · বট ${bv[i]}</span></div><div class="stack"><div style="width:${(t.votes[i]/Math.max(1,vt))*50}%;background:${COL[i]}"></div><div style="width:${(bv[i]/10)*50}%;background:${COL[i]}77"></div></div>`).join('')}
+ <p style="font-size:11px;color:#888;margin:4px 0 8px">গাঢ় অংশ = ভিউয়ার্স, হালকা অংশ = বট</p>`;
+ return `<div style="border:1px solid #eee;border-radius:12px;padding:10px;margin-bottom:14px"><b>${esc(t.title)}</b>
+ <p style="font-size:12px;color:#666;margin:4px 0 8px">স্কোর = ভিউয়ার্স ভোট + ১০ বটের ভোট</p>${chart}
+ ${order.map((i,r)=>`<div class="rank"><b>#${r+1}</b><img src="${t.thumbs[i]}"><div class="bar"><div style="width:${score[i]/tot*100}%"></div></div><span>${score[i]}</span></div>`).join('')}
+ <p class="crown" style="margin:8px 0">🏆 বিজয়ী: থাম্বনেল ${order[0]+1} — এটাই ভিডিওতে ব্যবহার করুন</p>
+ <details><summary style="font-size:13px;cursor:pointer">🤖 ১০টি AI বটের মতামত (ভিউয়ার্স: ${t.votes.reduce((a,b)=>a+b,0)})</summary>
+ ${BOTS.map((b,k)=>`<div class="bot">${b.e} <b>${b.n}</b> (${b.d}) → থাম্বনেল ${t.bots[k]+1}</div>`).join('')}</details></div>`}
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
